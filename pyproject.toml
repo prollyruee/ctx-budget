@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctx-budget"
+version = "0.1.0"
+description = "Cross-platform desktop app and CLI to estimate token usage and compress bundles. Made by Sathindu Chathumina."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Sathindu Chathumina"},
+]
+keywords = ["tokens", "context-window", "gui", "desktop", "cli", "llm", "estimate"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: MacOS X",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: X11 Applications",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+ctx-budget = "ctx_budget.cli:main"
+ctx-budget-web = "ctx_budget.web_ui:launch_web_ui"
+
+[project.gui-scripts]
+ctx-budget-gui = "ctx_budget.gui:launch_gui"
+
+[tool.setuptools.packages.find]
+where = ["src"]

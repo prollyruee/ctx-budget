@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CTX-BUDGET — Made by Sathindu Chathumina</title>
+<style>
+  :root {
+    --bg: #07090f;
+    --bg-grad: radial-gradient(1200px 600px at 15% -10%, rgba(34, 211, 238, 0.12), transparent 60%),
+               radial-gradient(900px 500px at 90% 0%, rgba(167, 139, 250, 0.10), transparent 55%);
+    --surface: rgba(15, 21, 34, 0.86);
+    --surface-solid: #0f1522;
+    --surface-alt: #161f33;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(34, 211, 238, 0.35);
+    --text: #eef2ff;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --cyan: #22d3ee;
+    --violet: #a78bfa;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px 24px 48px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(34,211,238,0.25), rgba(167,139,250,0.25));
+    border: 1px solid rgba(34,211,238,0.45);
+    display: grid;
+    place-items: center;
+    color: var(--cyan);
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 0 24px rgba(34,211,238,0.18);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ver {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cyan);
+    background: rgba(34,211,238,0.1);
+    border: 1px solid rgba(34,211,238,0.25);
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--mono);
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+  }
+
+  /* Buttons */
+  button, .btn {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  button:hover { border-color: rgba(148,163,184,0.38); background: #1c2740; transform: translateY(-1px); }
+  button:active { transform: translateY(0); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #22d3ee, #06b6d4);
+    color: #031319;
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(34,211,238,0.25);
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #67e8f9, #22d3ee); border-color: transparent; }
+
+  .btn-ai {
+    background: linear-gradient(135deg, rgba(167,139,250,0.2), rgba(34,211,238,0.16));
+    border-color: rgba(167,139,250,0.5);
+    color: #ddd6fe;
+  }
+  .btn-ai:hover { border-color: var(--violet); background: linear-gradient(135deg, rgba(167,139,250,0.32), rgba(34,211,238,0.24)); }
+
+  .btn-green { border-color: rgba(52,211,153,0.4); color: var(--green); background: rgba(52,211,153,0.08); }
+  .btn-green:hover { border-color: var(--green); background: rgba(52,211,153,0.16); }
+
+  .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); padding: 6px 10px; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.06); color: var(--text); transform: none; }
+
+  /* Inputs */
+  input[type="text"], input[type="number"], input[type="password"], select {
+    font-family: var(--sans);
+    font-size: 13px;
+    background: #090e19;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  input:focus, select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(34,211,238,0.15);
+  }
+  select { cursor: pointer; }
+  input:disabled, select:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Help badge */
+  .help {
+    display: inline-grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cyan);
+    background: rgba(34,211,238,0.1);
+    border: 1px solid rgba(34,211,238,0.35);
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 4px;
+    transition: all 0.14s ease;
+  }
+  .help:hover { background: var(--cyan); color: #041016; }
+
+  /* Controls card */
+  .controls { padding: 18px; margin-bottom: 16px; }
+  .target-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .target-row input { flex: 1; font-family: var(--mono); font-size: 12.5px; }
+
+  .recent-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    min-height: 24px;
+  }
+  .recent-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--dim); text-transform: uppercase; }
+  .chip {
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chip:hover { color: var(--cyan); border-color: rgba(34,211,238,0.45); background: rgba(34,211,238,0.08); }
+
+  .opts-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr 0.75fr 1fr 1.2fr;
+    gap: 10px;
+  }
+  @media (max-width: 900px) {
+    .opts-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .field label {
+    display: flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .field input, .field select { width: 100%; }
+
+  /* KPI Row */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { padding: 16px 18px; }
+  .kpi-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--dim); text-transform: uppercase; }
+  .kpi-val { font-size: 26px; font-weight: 750; margin-top: 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  /* Progress + Breakdown */
+  .meter-card { padding: 16px 18px; margin-bottom: 16px; }
+  .meter-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; gap: 10px; flex-wrap: wrap; }
+  .meter-top span { font-size: 12.5px; color: var(--muted); }
+  .bar-track {
+    width: 100%;
+    height: 11px;
+    border-radius: 999px;
+    background: #090e19;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    background: var(--green);
+  }
+  .breakdown {
+    margin-top: 14px;
+    display: none;
+  }
+  .breakdown-bar {
+    display: flex;
+    height: 7px;
+    border-radius: 999px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 8px;
+  }
+  .breakdown-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-family: var(--mono); }
+  .dot { width: 8px; height: 8px; border-radius: 999px; }
+
+  /* Table card */
+  .table-card { overflow: hidden; }
+  .table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .search-wrap { position: relative; flex: 1; min-width: 200px; max-width: 340px; }
+  .search-wrap input { width: 100%; padding-left: 12px; }
+  .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sel-count { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  .table-scroll { max-height: 460px; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #121a2b;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  thead th:hover { color: var(--cyan); }
+  thead th.num, tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr {
+    border-bottom: 1px solid rgba(148,163,184,0.08);
+    transition: background 0.12s ease;
+  }
+  tbody tr:hover { background: rgba(34,211,238,0.05); }
+  tbody td {
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-family: var(--mono);
+  }
+  .file-link {
+    color: var(--text);
+    cursor: pointer;
+    word-break: break-all;
+  }
+  .file-link:hover { color: var(--cyan); text-decoration: underline; }
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .badge-FIT { color: var(--green); background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); }
+  .badge-TIGHT { color: var(--amber); background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.3); }
+  .badge-OVER { color: var(--red); background: rgba(248,113,113,0.12); border: 1px solid rgba(248,113,113,0.3); }
+
+  .empty {
+    padding: 52px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+
+  /* Modal & Drawer */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 15, 0.72);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+  }
+  .backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 620px;
+    background: #0d1320;
+    border: 1px solid rgba(167,139,250,0.45);
+    border-radius: 16px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+    overflow: hidden;
+    animation: pop 0.18s ease-out;
+  }
+  @keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: none; } }
+  .modal-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-head h2 { margin: 0; font-size: 16px; color: #ddd6fe; }
+  .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .modal-note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .key-row { display: flex; gap: 8px; }
+  .key-row input { flex: 1; }
+  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .result-pre {
+    background: #070b14;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    white-space: pre-wrap;
+    max-height: 220px;
+    overflow: auto;
+    margin: 0;
+  }
+
+  /* Preview Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 15, 0.55);
+    display: none;
+    justify-content: flex-end;
+    z-index: 60;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer {
+    width: min(680px, 92vw);
+    height: 100%;
+    background: #0c1220;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -20px 0 60px rgba(0,0,0,0.6);
+  }
+  .drawer-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .drawer-head code { color: var(--cyan); font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+  .drawer-body {
+    flex: 1;
+    overflow: auto;
+    margin: 0;
+    padding: 16px 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.55;
+    color: #dbeafe;
+    white-space: pre;
+    background: #070a12;
+  }
+
+  /* Help Popover */
+  .popover {
+    position: fixed;
+    z-index: 80;
+    max-width: 310px;
+    background: #121a2d;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text);
+    display: none;
+  }
+  .popover strong { display: block; color: var(--cyan); margin-bottom: 4px; font-size: 13px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #121b2e;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 90;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">CB</div>
+      <div>
+        <h1>CTX-BUDGET <span class="ver" id="ver-pill">v0.1.0</span></h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-ai" id="open-ai-btn">✦ Compress using AI…</button>
+      <button id="export-json-btn">Export JSON</button>
+    </div>
+  </header>
+
+  <section class="card controls">
+    <div class="target-row">
+      <input type="text" id="target-input" placeholder="/path/to/project or single file" />
+      <button id="browse-btn">Browse…</button>
+      <button class="btn-primary" id="scan-btn">Scan Files</button>
+    </div>
+
+    <div class="recent-row" id="recent-row">
+      <span class="recent-label">Recent</span>
+      <span style="font-size:11.5px;color:var(--dim);">No recent folders yet.</span>
+    </div>
+
+    <div class="opts-grid">
+      <div class="field">
+        <label>Model Preset <span class="help" data-help="model">?</span></label>
+        <select id="model-select"></select>
+      </div>
+      <div class="field">
+        <label>Budget (tokens) <span class="help" data-help="budget">?</span></label>
+        <input type="number" id="budget-input" value="8192" min="1" />
+      </div>
+      <div class="field">
+        <label>Ratio <span class="help" data-help="ratio">?</span></label>
+        <input type="number" id="ratio-input" value="4.0" step="0.1" min="0.1" />
+      </div>
+      <div class="field">
+        <label>Ext Filter <span class="help" data-help="ext">?</span></label>
+        <input type="text" id="ext-input" placeholder=".py, .md, .txt" />
+      </div>
+      <div class="field">
+        <label>Extra Ignore <span class="help" data-help="ignore">?</span></label>
+        <input type="text" id="ignore-input" placeholder="coverage, .cache" />
+      </div>
+    </div>
+  </section>
+
+  <section class="kpis">
+    <div class="card kpi">
+      <div class="kpi-label">Files</div>
+      <div class="kpi-val" id="kpi-files" style="color:var(--cyan);">—</div>
+      <div class="kpi-sub" id="kpi-skipped">Waiting to scan</div>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-label">Est. Tokens</div>
+      <div class="kpi-val" id="kpi-tokens" style="color:var(--violet);">—</div>
+      <div class="kpi-sub" id="kpi-chars">Characters / ratio</div>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-label">Budget Used</div>
+      <div class="kpi-val" id="kpi-pct">—</div>
+      <div class="kpi-sub" id="kpi-delta">Remaining tokens</div>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-label">Status</div>
+      <div class="kpi-val" id="kpi-status" style="color:var(--muted);">READY</div>
+      <div class="kpi-sub">FIT &lt;75% &bull; TIGHT 75–100%</div>
+    </div>
+  </section>
+
+  <section class="card meter-card">
+    <div class="meter-top">
+      <span id="meter-summary">Choose a folder or paste a path above, then click Scan Files.</span>
+      <span id="meter-budget" style="font-family:var(--mono);"></span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+    <div class="breakdown" id="breakdown">
+      <div class="breakdown-bar" id="breakdown-bar"></div>
+      <div class="breakdown-legend" id="breakdown-legend"></div>
+    </div>
+  </section>
+
+  <section class="card table-card">
+    <div class="table-toolbar">
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Filter filenames…" />
+      </div>
+      <div class="toolbar-actions">
+        <span class="sel-count" id="sel-count">0 selected</span>
+        <button class="btn-ghost" id="select-all-btn">Select All</button>
+        <button class="btn-ghost" id="clear-sel-btn">Clear</button>
+        <button class="btn-green" id="copy-selected-btn">Copy Selected Bundle</button>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36px;cursor:default;"><input type="checkbox" id="check-master" /></th>
+            <th data-sort="path">File</th>
+            <th class="num" data-sort="lines">Lines</th>
+            <th class="num" data-sort="words">Words</th>
+            <th class="num" data-sort="chars">Chars</th>
+            <th class="num" data-sort="tokens">~Tokens</th>
+            <th class="num" data-sort="budget_pct">% Budget</th>
+            <th data-sort="status">Status</th>
+          </tr>
+        </thead>
+        <tbody id="file-tbody">
+          <tr><td colspan="8" class="empty">No files scanned yet. Click <strong>Browse…</strong> or paste a folder path and hit <strong>Scan Files</strong>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>Note: Character-ratio estimate only; not a substitute for model-specific tokenizers.</span>
+    <span id="credit-line">Made by Sathindu Chathumina</span>
+  </footer>
+</div>
+
+<!-- Compress using AI Modal -->
+<div class="backdrop" id="ai-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>✦ Compress using AI</h2>
+      <button class="btn-ghost" id="close-ai-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-note">
+        Only file paths, token estimates, and the first 3 lines of each file (max 200 files) are sent. API keys stay in memory only and are never saved.
+      </div>
+      <div class="modal-grid">
+        <div class="field">
+          <label>AI</label>
+          <select id="ai-select"></select>
+        </div>
+        <div class="field">
+          <label>Model</label>
+          <input type="text" id="ai-model-input" />
+        </div>
+      </div>
+      <div class="field">
+        <label>API Key</label>
+        <div class="key-row">
+          <input type="password" id="ai-key-input" placeholder="Paste API key (optional)" />
+          <button id="ai-open-btn" class="btn-green">Get Key ↗</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ai" id="ai-pick-btn">Pick Relevant Files</button>
+        <button id="ai-copy-prompt-btn">Copy Prompt</button>
+        <button class="btn-green" id="ai-copy-bundle-btn">Copy Selected Bundle</button>
+      </div>
+      <pre class="result-pre" id="ai-result">Recommended files will appear here.</pre>
+      <div class="modal-note" id="ai-status">Paste an API key to auto-pick files, or click Copy Prompt to use any AI website.</div>
+    </div>
+  </div>
+</div>
+
+<!-- File Preview Drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop">
+  <div class="drawer">
+    <div class="drawer-head">
+      <code id="drawer-path">file.py</code>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-green" id="drawer-copy-btn">Copy File</button>
+        <button class="btn-ghost" id="drawer-close-btn">✕</button>
+      </div>
+    </div>
+    <pre class="drawer-body" id="drawer-content"></pre>
+  </div>
+</div>
+
+<div class="popover" id="help-popover"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const HELP = {
+  model: ["Model Preset", "Pick a target LLM context window to auto-fill Budget. You can still type any custom number into Budget."],
+  budget: ["Budget (Token Limit)", "Maximum tokens your prompt can hold. Status compares your total tokens against this limit: FIT (<75%), TIGHT (75–100%), OVER (>100%)."],
+  ratio: ["Ratio (chars/token)", "Approximate characters per token (default 4.0). Lower values (3.0–3.5) are stricter for dense code/JSON. Always approximate."],
+  ext: ["Extension Filter", "Optional comma-separated filter, e.g. .py, .md, .txt. Leave blank to scan all readable text files."],
+  ignore: ["Extra Ignore", "Extra folder/file names to skip (comma-separated). Defaults always skipped: .git, node_modules, __pycache__, .venv, venv, dist, build."]
+};
+
+const PALETTE = ["#22d3ee", "#a78bfa", "#34d399", "#fbbf24", "#f472b6", "#60a5fa", "#fb923c"];
+
+let state = {
+  report: null,
+  selected: new Set(),
+  sortKey: "tokens",
+  sortDir: -1,
+  aiOptions: {},
+  aiPicked: [],
+  previewText: ""
+};
+
+const $ = (id) => document.getElementById(id);
+const toast = (msg) => {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => el.classList.remove("show"), 2600);
+};
+
+async function api(url, body = null) {
+  const res = await fetch(url, body ? {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  } : {});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+async function init() {
+  try {
+    const info = await api("/api/state");
+    $("ver-pill").textContent = `v${info.version}`;
+    $("credit-line").textContent = info.credit;
+
+    const ms = $("model-select");
+    ms.innerHTML = "";
+    for (const [label, val] of Object.entries(info.model_presets)) {
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = label;
+      ms.appendChild(opt);
+    }
+
+    state.aiOptions = info.ai_options;
+    const as = $("ai-select");
+    as.innerHTML = "";
+    for (const name of Object.keys(info.ai_options)) {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      as.appendChild(opt);
+    }
+    syncAiUi();
+    renderRecent(info.recent);
+  } catch (err) {
+    toast("Failed to load app state: " + err.message);
+  }
+}
+
+function renderRecent(list) {
+  const row = $("recent-row");
+  row.innerHTML = `<span class="recent-label">Recent</span>`;
+  if (!list || !list.length) {
+    row.insertAdjacentHTML("beforeend", `<span style="font-size:11.5px;color:var(--dim);">No recent folders yet.</span>`);
+    return;
+  }
+  for (const p of list) {
+    const chip = document.createElement("button");
+    chip.className = "chip";
+    chip.title = p;
+    chip.textContent = p.split(/[\\/]/).filter(Boolean).pop() || p;
+    chip.onclick = () => { $("target-input").value = p; runScan(); };
+    row.appendChild(chip);
+  }
+  const clr = document.createElement("button");
+  clr.className = "btn-ghost";
+  clr.style.fontSize = "11px";
+  clr.textContent = "Clear";
+  clr.onclick = async () => {
+    await api("/api/recent/clear", {});
+    renderRecent([]);
+  };
+  row.appendChild(clr);
+}
+
+async function runScan() {
+  const path = $("target-input").value.trim();
+  if (!path) { toast("Enter a folder or file path first."); return; }
+  $("scan-btn").disabled = true;
+  $("scan-btn").textContent = "Scanning…";
+  try {
+    const data = await api("/api/scan", {
+      path,
+      budget: Number($("budget-input").value) || 8192,
+      ratio: Number($("ratio-input").value) || 4.0,
+      ext: $("ext-input").value.trim(),
+      ignore: $("ignore-input").value.trim()
+    });
+    state.report = data.report;
+    state.selected.clear();
+    renderRecent(data.recent);
+    renderReport(data.report, data.breakdown);
+    toast(`Scanned ${data.report.summary.files} files`);
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    $("scan-btn").disabled = false;
+    $("scan-btn").textContent = "Scan Files";
+  }
+}
+
+function renderReport(report, breakdown) {
+  const s = report.summary;
+  const color = s.status === "OVER" ? "var(--red)" : (s.status === "TIGHT" ? "var(--amber)" : "var(--green)");
+  $("kpi-files").textContent = s.files.toLocaleString();
+  $("kpi-skipped").textContent = `${s.skipped} skipped`;
+  $("kpi-tokens").textContent = `~${s.tokens.toLocaleString()}`;
+  $("kpi-chars").textContent = `${s.chars.toLocaleString()} chars`;
+  $("kpi-pct").textContent = `${s.budget_pct.toFixed(1)}%`;
+  $("kpi-pct").style.color = color;
+  const delta = report.budget - s.tokens;
+  $("kpi-delta").textContent = delta >= 0 ? `${delta.toLocaleString()} remaining` : `${Math.abs(delta).toLocaleString()} over budget`;
+  $("kpi-status").textContent = s.status;
+  $("kpi-status").style.color = color;
+
+  $("meter-summary").textContent = `${report.target} — ${s.lines.toLocaleString()} lines, ${s.words.toLocaleString()} words`;
+  $("meter-budget").textContent = `~${s.tokens.toLocaleString()} / ${report.budget.toLocaleString()} tokens`;
+  const fill = $("bar-fill");
+  fill.style.width = `${Math.min(100, s.budget_pct)}%`;
+  fill.style.background = color;
+
+  const bd = $("breakdown");
+  if (breakdown && breakdown.length) {
+    bd.style.display = "block";
+    const bar = $("breakdown-bar");
+    const leg = $("breakdown-legend");
+    bar.innerHTML = "";
+    leg.innerHTML = "";
+    breakdown.forEach((item, idx) => {
+      const c = PALETTE[idx % PALETTE.length];
+      const seg = document.createElement("div");
+      seg.style.width = `${item.pct}%`;
+      seg.style.background = c;
+      seg.title = `${item.ext}: ${item.pct.toFixed(1)}%`;
+      bar.appendChild(seg);
+
+      const li = document.createElement("span");
+      li.className = "legend-item";
+      li.innerHTML = `<span class="dot" style="background:${c}"></span>${item.ext} ${item.pct.toFixed(1)}%`;
+      leg.appendChild(li);
+    });
+  } else {
+    bd.style.display = "none";
+  }
+
+  renderTable();
+}
+
+function getFilteredFiles() {
+  if (!state.report) return [];
+  const q = $("search-input").value.trim().toLowerCase();
+  const rows = state.report.files.filter(f => !q || f.path.toLowerCase().includes(q));
+  rows.sort((a, b) => {
+    const av = a[state.sortKey], bv = b[state.sortKey];
+    if (typeof av === "string") return av.localeCompare(bv) * state.sortDir;
+    return (av - bv) * state.sortDir;
+  });
+  return rows;
+}
+
+function renderTable() {
+  const tbody = $("file-tbody");
+  const rows = getFilteredFiles();
+  updateSelCount();
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="8" class="empty">No matching files found.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = "";
+  for (const f of rows) {
+    const tr = document.createElement("tr");
+    const checked = state.selected.has(f.path) ? "checked" : "";
+    tr.innerHTML = `
+      <td><input type="checkbox" class="row-chk" data-path="${escapeAttr(f.path)}" ${checked} /></td>
+      <td><span class="file-link" data-preview="${escapeAttr(f.path)}">${escapeHtml(f.path)}</span></td>
+      <td class="num">${f.lines.toLocaleString()}</td>
+      <td class="num">${f.words.toLocaleString()}</td>
+      <td class="num">${f.chars.toLocaleString()}</td>
+      <td class="num">~${f.tokens.toLocaleString()}</td>
+      <td class="num">${f.budget_pct.toFixed(1)}%</td>
+      <td><span class="badge badge-${f.status}">${f.status}</span></td>
+    `;
+    tbody.appendChild(tr);
+  }
+  tbody.querySelectorAll(".row-chk").forEach(cb => {
+    cb.onchange = () => {
+      const p = cb.dataset.path;
+      cb.checked ? state.selected.add(p) : state.selected.delete(p);
+      updateSelCount();
+    };
+  });
+  tbody.querySelectorAll(".file-link").forEach(el => {
+    el.onclick = () => openPreview(el.dataset.preview);
+  });
+}
+
+function updateSelCount() {
+  if (!state.report || !state.selected.size) {
+    $("sel-count").textContent = "0 selected";
+    return;
+  }
+  let tok = 0;
+  for (const f of state.report.files) {
+    if (state.selected.has(f.path)) tok += f.tokens;
+  }
+  $("sel-count").textContent = `${state.selected.size} selected (~${tok.toLocaleString()} tok)`;
+}
+
+async function openPreview(relPath) {
+  try {
+    const data = await api("/api/preview", { target: state.report.target, path: relPath });
+    state.previewText = data.content;
+    $("drawer-path").textContent = relPath;
+    $("drawer-content").textContent = data.content;
+    $("drawer-backdrop").classList.add("open");
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
+async function copyBundlePaths(paths) {
+  if (!state.report || !paths.length) { toast("Select at least one file first."); return; }
+  try {
+    const data = await api("/api/bundle", { target: state.report.target, paths });
+    await navigator.clipboard.writeText(data.bundle);
+    toast(`Copied ${data.count} file(s) to clipboard`);
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
+function syncAiUi() {
+  const opt = state.aiOptions[$("ai-select").value];
+  if (!opt) return;
+  if (opt.provider) {
+    $("ai-model-input").disabled = false;
+    $("ai-model-input").value = opt.default_model;
+    $("ai-key-input").disabled = false;
+    $("ai-open-btn").textContent = "Get Key ↗";
+    $("ai-status").textContent = `Paste your ${opt.provider} API key, or click Copy Prompt to use the website.`;
+  } else {
+    $("ai-model-input").disabled = true;
+    $("ai-model-input").value = "Web browser only";
+    $("ai-key-input").disabled = true;
+    $("ai-key-input").value = "";
+    $("ai-open-btn").textContent = "Open Site ↗";
+    $("ai-status").textContent = "Click Copy Prompt, then Open Site ↗ to paste into your AI chat.";
+  }
+}
+
+function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function escapeAttr(s) { return escapeHtml(s); }
+
+/* Events */
+$("scan-btn").onclick = runScan;
+$("target-input").addEventListener("keydown", e => { if (e.key === "Enter") runScan(); });
+$("browse-btn").onclick = async () => {
+  try {
+    const data = await api("/api/pick-folder", {});
+    if (data.path) { $("target-input").value = data.path; runScan(); }
+  } catch (err) { toast(err.message); }
+};
+$("model-select").onchange = () => {
+  $("budget-input").value = $("model-select").value;
+  if (state.report) runScan();
+};
+$("search-input").oninput = renderTable;
+$("select-all-btn").onclick = () => {
+  for (const f of getFilteredFiles()) state.selected.add(f.path);
+  renderTable();
+};
+$("clear-sel-btn").onclick = () => { state.selected.clear(); $("check-master").checked = false; renderTable(); };
+$("check-master").onchange = (e) => {
+  for (const f of getFilteredFiles()) e.target.checked ? state.selected.add(f.path) : state.selected.delete(f.path);
+  renderTable();
+};
+$("copy-selected-btn").onclick = () => copyBundlePaths(Array.from(state.selected));
+
+document.querySelectorAll("thead th[data-sort]").forEach(th => {
+  th.onclick = () => {
+    const k = th.dataset.sort;
+    state.sortDir = state.sortKey === k ? -state.sortDir : (k === "path" ? 1 : -1);
+    state.sortKey = k;
+    renderTable();
+  };
+});
+
+$("export-json-btn").onclick = () => {
+  if (!state.report) { toast("Scan a folder first."); return; }
+  const blob = new Blob([JSON.stringify(state.report, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ctx_budget_report.json";
+  a.click();
+};
+
+/* Drawer */
+$("drawer-close-btn").onclick = () => $("drawer-backdrop").classList.remove("open");
+$("drawer-backdrop").onclick = (e) => { if (e.target === $("drawer-backdrop")) $("drawer-backdrop").classList.remove("open"); };
+$("drawer-copy-btn").onclick = async () => {
+  await navigator.clipboard.writeText(state.previewText);
+  toast("File copied to clipboard");
+};
+
+/* AI Modal */
+$("open-ai-btn").onclick = () => {
+  if (!state.report) { toast("Scan a folder first."); return; }
+  $("ai-backdrop").classList.add("open");
+};
+$("close-ai-btn").onclick = () => $("ai-backdrop").classList.remove("open");
+$("ai-backdrop").onclick = (e) => { if (e.target === $("ai-backdrop")) $("ai-backdrop").classList.remove("open"); };
+$("ai-select").onchange = syncAiUi;
+$("ai-open-btn").onclick = () => {
+  const name = $("ai-select").value;
+  const opt = state.aiOptions[name];
+  if (!opt) return;
+  if (name === "Other") {
+    const entered = prompt("Enter the URL of your AI website:", "https://");
+    if (!entered) return;
+    const url = entered.startsWith("http") ? entered : `https://${entered}`;
+    window.open(url, "_blank");
+    return;
+  }
+  const url = (opt.provider && !$("ai-key-input").value.trim()) ? opt.key_url : opt.web_url;
+  if (url) window.open(url, "_blank");
+};
+$("ai-copy-prompt-btn").onclick = async () => {
+  try {
+    const data = await api("/api/ai/prompt", { target: state.report.target, budget: state.report.budget, ratio: Number($("ratio-input").value) || 4.0, ext: $("ext-input").value.trim(), ignore: $("ignore-input").value.trim() });
+    await navigator.clipboard.writeText(data.prompt);
+    $("ai-status").textContent = "Copied prompt to clipboard. Paste it into your AI chat in the browser.";
+    toast("Prompt copied!");
+  } catch (err) { toast(err.message); }
+};
+$("ai-pick-btn").onclick = async () => {
+  const opt = state.aiOptions[$("ai-select").value];
+  if (!opt || !opt.provider) {
+    $("ai-copy-prompt-btn").click();
+    $("ai-open-btn").click();
+    return;
+  }
+  const key = $("ai-key-input").value.trim();
+  if (!key) { toast("Paste an API key, or click Copy Prompt."); return; }
+  $("ai-pick-btn").disabled = true;
+  $("ai-status").textContent = `Contacting ${opt.provider}…`;
+  $("ai-result").textContent = "Working…";
+  try {
+    const data = await api("/api/ai/pick", {
+      provider: opt.provider,
+      model: $("ai-model-input").value.trim(),
+      api_key: key,
+      target: state.report.target,
+      budget: state.report.budget,
+      ratio: Number($("ratio-input").value) || 4.0,
+      ext: $("ext-input").value.trim(),
+      ignore: $("ignore-input").value.trim()
+    });
+    state.aiPicked = data.selected;
+    state.selected = new Set(data.selected);
+    renderTable();
+    const lines = [`Selected ${data.selected.length} file(s) (~${data.tokens.toLocaleString()} / ${state.report.budget.toLocaleString()} tokens)`, ""];
+    for (const p of data.selected) lines.push(`  + ${p}`);
+    if (data.reason) lines.push("", `Reason: ${data.reason}`);
+    $("ai-result").textContent = lines.join("\n");
+    $("ai-status").textContent = "Done! Checkboxes updated and ready to copy.";
+  } catch (err) {
+    $("ai-result").textContent = `Error: ${err.message}`;
+    $("ai-status").textContent = "Request failed.";
+  } finally {
+    $("ai-pick-btn").disabled = false;
+  }
+};
+$("ai-copy-bundle-btn").onclick = () => copyBundlePaths(state.aiPicked.length ? state.aiPicked : Array.from(state.selected));
+
+/* Help Popovers */
+document.addEventListener("click", (e) => {
+  const pop = $("help-popover");
+  if (e.target.classList.contains("help")) {
+    const [title, body] = HELP[e.target.dataset.help] || ["", ""];
+    pop.innerHTML = `<strong>${title}</strong>${body}`;
+    const r = e.target.getBoundingClientRect();
+    pop.style.left = Math.min(window.innerWidth - 325, Math.max(12, r.left)) + "px";
+    pop.style.top = (r.bottom + 8) + "px";
+    pop.style.display = "block";
+    e.stopPropagation();
+  } else if (!pop.contains(e.target)) {
+    pop.style.display = "none";
+  }
+});
+
+init();
+</script>
+</body>
+</html>
